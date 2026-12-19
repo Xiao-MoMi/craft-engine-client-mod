@@ -1,6 +1,6 @@
 # CraftEngine Client Mod
 
-[View Source Code](https://github.com/Xiao-MoMi/craft-engine-client-mod/branches)
+[View Source Code](https://github.com/Xiao-MoMi/craft-engine-client-mod/branches/all)
 
 A companion client mod for [CraftEngine](https://github.com/Xiao-MoMi/craft-engine), running on **Fabric**.
 
