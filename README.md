@@ -1,5 +1,7 @@
 # CraftEngine Client Mod
 
+[View Source Code](https://github.com/Xiao-MoMi/craft-engine-client-mod/branches)
+
 A companion client mod for [CraftEngine](https://github.com/Xiao-MoMi/craft-engine), running on **Fabric**.
 
 ## Features
@@ -21,9 +23,8 @@ Forces item counts to be displayed on ghost recipe items in the recipe book.
 
 ## Requirements
 
-- **Minecraft 26.2**
+- **Minecraft 1.20-26.4.1**
 - **Fabric Loader** + **Fabric API**
-- **Java 25+**
 - CraftEngine installed on the server
 - *(Optional)* **Mod Menu** + **Cloth Config** for the in-game settings screen
 
