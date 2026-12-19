@@ -1,5 +1,6 @@
 package net.momirealms.craftengine.fabric.block;
 
+import it.unimi.dsi.fastutil.objects.ReferenceSet;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.core.Holder;
@@ -13,7 +14,6 @@ import net.momirealms.craftengine.fabric.config.ModConfig;
 import net.momirealms.craftengine.fabric.mixin.HolderReferenceInvoker;
 import net.momirealms.craftengine.fabric.util.BlockStateUtils;
 
-import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 @Environment(EnvType.CLIENT)
@@ -64,7 +64,7 @@ public class BlockManager {
             @SuppressWarnings("unchecked")
             HolderReferenceInvoker<Block> holderReferenceInvoker = (HolderReferenceInvoker<Block>) blockHolder;
             holderReferenceInvoker.ce$callBindValue(customBlock);
-            holderReferenceInvoker.ce$tags(Set.of());
+            holderReferenceInvoker.ce$tags(ReferenceSet.of());
             CraftEngineBlockState newBlockState = (CraftEngineBlockState) customBlock.defaultBlockState();
             int newBlockStateId = Block.BLOCK_STATE_REGISTRY.getId(newBlockState);
             if (nextStateId != newBlockStateId) {

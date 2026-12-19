@@ -16,12 +16,13 @@ import net.minecraft.network.chat.Component;
 import net.momirealms.craftengine.fabric.network.NetworkManager;
 import net.momirealms.craftengine.fabric.network.protocol.ServerboundCancelBlockUpdateRequestPacket;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 @Environment(EnvType.CLIENT)
 public class ModMenuIntegration implements ModMenuApi {
 
     @Override
-    public ConfigScreenFactory<?> getModConfigScreenFactory() {
+    public @NonNull ConfigScreenFactory<?> getModConfigScreenFactory() {
         if (!FabricLoader.getInstance().isModLoaded("cloth-config")) {
             return ClothConfigMissingScreen::new;
         }
@@ -32,7 +33,7 @@ public class ModMenuIntegration implements ModMenuApi {
         private static final ConfigScreen INSTANCE = new ConfigScreen();
 
         @Override
-        public Screen create(Screen parent) {
+        public Screen create(@NonNull Screen parent) {
             ConfigBuilder builder = ConfigBuilder.create()
                     .setParentScreen(parent)
                     .setSavingRunnable(ModConfig.INSTANCE::saveConfig)
@@ -120,8 +121,8 @@ public class ModMenuIntegration implements ModMenuApi {
         }
 
         @Override
-        public void extractBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-            super.extractBackground(graphics, mouseX, mouseY, partialTick);
+        public void extractBackground(@NotNull GuiGraphicsExtractor graphics) {
+            super.extractBackground(graphics);
             graphics.text(this.font, this.title, this.width / 2, 17, -1);
             Component message = Component.translatable("warning.craftengine.config");
             graphics.text(this.font, message, this.width / 2, this.height / 2, -1);

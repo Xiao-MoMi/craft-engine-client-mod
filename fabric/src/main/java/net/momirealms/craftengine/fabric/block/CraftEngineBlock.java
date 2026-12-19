@@ -22,7 +22,6 @@ import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -94,9 +93,9 @@ public class CraftEngineBlock extends Block implements BonemealableBlock, Simple
 
     // SimpleWaterloggedBlock start
     @Override
-    public boolean canPlaceLiquid(@Nullable LivingEntity livingEntity, @NotNull BlockGetter blockGetter, @NotNull BlockPos blockPos, @NotNull BlockState blockState, @NotNull Fluid fluid) {
+    public boolean canPlaceLiquid(@Nullable LivingEntity user, @NonNull BlockGetter level, @NonNull BlockPos pos, @NonNull BlockState state, @NonNull FluidState fluidState) {
         if (visualBlock == this || !(visualBlock instanceof SimpleWaterloggedBlock simpleWaterloggedBlock)) return false;
-        return simpleWaterloggedBlock.canPlaceLiquid(livingEntity, blockGetter, blockPos, BlockStateUtils.remap(blockState), fluid);
+        return simpleWaterloggedBlock.canPlaceLiquid(user, level, pos, BlockStateUtils.remap(state), fluidState);
     }
 
     @Override

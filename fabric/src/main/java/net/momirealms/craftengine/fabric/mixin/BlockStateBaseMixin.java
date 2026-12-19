@@ -7,10 +7,10 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.redstone.Orientation;
 import net.momirealms.craftengine.fabric.config.ModConfig;
 import net.momirealms.craftengine.fabric.network.NetworkManager;
@@ -25,31 +25,31 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class BlockStateBaseMixin {
 
     @Inject(method = "updateShape", at = @At("HEAD"), cancellable = true)
-    private void ce$cancelUpdateShape(LevelReader levelReader, ScheduledTickAccess scheduledTickAccess, BlockPos blockPos, Direction direction, BlockPos blockPos2, net.minecraft.world.level.block.state.BlockState blockState, RandomSource randomSource, CallbackInfoReturnable<BlockStateBaseMixin> cir) {
+    private void ce$cancelUpdateShape(LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction directionToNeighbour, BlockPos neighbourPos, BlockState neighbourState, RandomSource random, CallbackInfoReturnable<BlockStateBaseMixin> cir) {
         if (!ModConfig.INSTANCE.enableCancelBlockUpdate() || !NetworkManager.instance().serverInstalled()) return;
         cir.setReturnValue(this);
     }
 
     @Inject(method = "handleNeighborChanged", at = @At("HEAD"), cancellable = true)
-    private void ce$cancelNeighborUpdate(Level level, BlockPos blockPos, net.minecraft.world.level.block.Block block, Orientation orientation, boolean bl, CallbackInfo ci) {
+    private void ce$cancelNeighborUpdate(Level level, BlockPos pos, net.minecraft.world.level.block.Block block, Orientation orientation, boolean movedByPiston, CallbackInfo ci) {
         if (!ModConfig.INSTANCE.enableCancelBlockUpdate() || !NetworkManager.instance().serverInstalled()) return;
         ci.cancel();
     }
 
     @Inject(method = "updateNeighbourShapes*", at = @At("HEAD"), cancellable = true)
-    private void ce$cancelUpdateNeighbors(LevelAccessor world, BlockPos pos, int flags, CallbackInfo ci) {
+    private void ce$cancelUpdateNeighbors(CallbackInfo ci) {
         if (!ModConfig.INSTANCE.enableCancelBlockUpdate() || !NetworkManager.instance().serverInstalled()) return;
         ci.cancel();
     }
 
     @Inject(method = "tick", at = @At("HEAD"), cancellable = true)
-    private void ce$cancelScheduledTick(ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource, CallbackInfo ci) {
+    private void ce$cancelScheduledTick(ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {
         if (!ModConfig.INSTANCE.enableCancelBlockUpdate() || !NetworkManager.instance().serverInstalled()) return;
         ci.cancel();
     }
 
     @Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)
-    private void ce$cancelRandomTick(ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource, CallbackInfo ci) {
+    private void ce$cancelRandomTick(ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {
         if (!ModConfig.INSTANCE.enableCancelBlockUpdate() || !NetworkManager.instance().serverInstalled()) return;
         ci.cancel();
     }

@@ -21,6 +21,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 @Environment(EnvType.CLIENT)
 public class CraftEngineBlockState extends BlockState {
@@ -105,7 +106,7 @@ public class CraftEngineBlockState extends BlockState {
     }
 
     @Override
-    public <T extends Comparable<T>> T getValue(@NotNull Property<@NotNull T> property) {
+    public <T extends Comparable<T>> @NonNull T getValue(@NotNull Property<@NotNull T> property) {
         try {
             return visualBlockState.getValue(property);
         } catch (Throwable e) {
@@ -114,7 +115,7 @@ public class CraftEngineBlockState extends BlockState {
     }
 
     @Override
-    public <T extends Comparable<T>, V extends T> @NotNull BlockState setValue(@NotNull Property<@NotNull T> property, V comparable) {
+    public <T extends Comparable<T>> @NonNull BlockState setValue(final @NonNull Property<T> property, final @NonNull T value) {
         return this;
     }
 }

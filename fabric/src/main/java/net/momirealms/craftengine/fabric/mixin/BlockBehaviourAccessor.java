@@ -4,7 +4,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.flag.FeatureFlagSet;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.storage.loot.LootTable;
 import org.spongepowered.asm.mixin.Mixin;
@@ -30,8 +30,8 @@ public interface BlockBehaviourAccessor {
     boolean ce$isRandomlyTicking();
 
     @Mutable
-    @Accessor("soundType")
-    SoundType ce$soundType();
+    @Accessor("blockSoundSet")
+    Optional<ResourceKey<BlockSoundSet>> ce$blockSoundSet();
 
     @Mutable
     @Accessor("friction")
@@ -74,8 +74,8 @@ public interface BlockBehaviourAccessor {
     void ce$isRandomlyTicking(boolean isRandomlyTicking);
 
     @Mutable
-    @Accessor("soundType")
-    void ce$soundType(SoundType soundType);
+    @Accessor("blockSoundSet")
+    void ce$blockSoundSet(Optional<ResourceKey<BlockSoundSet>> blockSoundSet);
 
     @Mutable
     @Accessor("friction")

@@ -59,7 +59,7 @@ public final class BlockStateUtils {
         BlockBehaviourAccessor vanillaBlockAccessor = (BlockBehaviourAccessor) vanillaBlock;
         customBlockAccessor.ce$hasCollision(vanillaBlockAccessor.ce$hasCollision());
         customBlockAccessor.ce$explosionResistance(vanillaBlockAccessor.ce$explosionResistance());
-        customBlockAccessor.ce$soundType(vanillaBlockAccessor.ce$soundType());
+        customBlockAccessor.ce$blockSoundSet(vanillaBlockAccessor.ce$blockSoundSet());
         customBlockAccessor.ce$friction(vanillaBlockAccessor.ce$friction());
         customBlockAccessor.ce$speedFactor(vanillaBlockAccessor.ce$speedFactor());
         customBlockAccessor.ce$jumpFactor(vanillaBlockAccessor.ce$jumpFactor());
